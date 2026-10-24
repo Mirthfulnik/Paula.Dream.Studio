@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#cbcccd">
+<meta name="theme-color" content="#eceef2">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -38,15 +38,12 @@ button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* marble */
-.marble{position:fixed;inset:0;z-index:0;pointer-events:none;transform:translateZ(0)}
-.marble svg{width:100%;height:100%;display:block}
-.marble::after{content:"";position:absolute;inset:0;background:
-  radial-gradient(60% 50% at 18% 12%,rgba(255,255,255,.35),transparent 70%),
-  radial-gradient(50% 60% at 88% 90%,rgba(31,63,208,.07),transparent 70%)}
+.marble{position:fixed;inset:0;z-index:0;pointer-events:none;transform:translateZ(0);background:#e9eaed url(marble.webp) center/cover no-repeat}
+.marble::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 18% 12%,rgba(255,255,255,.28),transparent 70%),radial-gradient(50% 60% at 88% 90%,rgba(31,63,208,.05),transparent 70%)}
 .app{position:relative;z-index:1}
 
 /* header */
-.bar{position:fixed;top:0;left:0;right:0;z-index:20;height:calc(var(--bar) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--gut) 0;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(203,204,205,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;height:calc(var(--bar) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--gut) 0;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(246,247,249,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .logo{font:600 22px/1 var(--f-display);letter-spacing:.01em;text-decoration:none;color:var(--ink);white-space:nowrap}
 .logo i{color:var(--red);font-style:normal}
 .nav{display:none;gap:clamp(18px,3vw,44px)}
@@ -283,22 +280,7 @@ fieldset.fld{border:0;margin:0;padding:0}
 </head>
 <body>
 
-<div class="marble" aria-hidden="true">
-  <svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <filter id="mv" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.0032 0.0068" numOctaves="4" seed="14" result="n"/>
-        <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="g"/>
-        <feComponentTransfer in="g">
-          <feFuncR type="table" tableValues=".80 .81 .82 .83 .83 .82 .81 .81 .81 .80 .68 .80 .81 .81 .82 .83 .83 .82 .81 .81 .80"/>
-          <feFuncG type="table" tableValues=".81 .82 .83 .84 .84 .83 .82 .82 .82 .81 .69 .81 .82 .82 .83 .84 .84 .83 .82 .82 .81"/>
-          <feFuncB type="table" tableValues=".82 .83 .84 .85 .85 .84 .83 .83 .83 .82 .74 .82 .83 .83 .84 .85 .85 .84 .83 .83 .82"/>
-        </feComponentTransfer>
-      </filter>
-    </defs>
-    <rect width="100%" height="100%" filter="url(#mv)"/>
-  </svg>
-</div>
+<div class="marble" aria-hidden="true"></div>
 
 <div class="app">
   <header class="bar">
